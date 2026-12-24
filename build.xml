@@ -3,7 +3,7 @@
 
 	<property file="./build.properties" />
 	
-	<target name="init" depends="prepare,compile,war,ear" description="Clean work dirs, then compile and create a WAR then create the EAR">
+	<target name="init" depends="ear" description="Clean work dirs, then compile and create a WAR then create the EAR">
 		<echo> Build completed for ${project.name} </echo>
 	</target>
 	
@@ -25,10 +25,10 @@
 		</copy>
 	</target>
 
-	<target name="compile" 
+	<target name="compile" depends="prepare" 
 	          description="Compile Java sources and copy to WEB-INF/classes dir">
 		<javac srcdir="${src.home}"
-	          destdir="${work.home}/WEB-INF/classes" includeantruntime="yes">
+	          destdir="${work.home}/WEB-INF/classes" includeantruntime="false">
 			<classpath refid="master-classpath"/>
 		</javac>
 		<copy  todir="${work.home}/WEB-INF/classes">
@@ -47,16 +47,16 @@
 	</path>
 
 	
-	<target name="war" 
+	<target name="war" depends="compile" 
 	          description="Create WAR file for binary distribution">
 		<war destfile="${war.home}/${app.name}.war" webxml="${work.home}/WEB-INF/web.xml">
-			<fileset dir="${work.home}"/>
+			<fileset dir="${work.home}" excludes="WEB-INF/web.xml,WEB-INF/classes/**"/>
 			<classes dir="${work.home}/WEB-INF/classes"/>
 		</war>
 		<copy file="${war.home}/${app.name}.war" todir="${dist.home}" overwrite="true" />
 	</target>
 
-	<target name="ear" >
+	<target name="ear" depends="war" >
 		<ear destfile="${dist.home}/${ear.name}" appxml="${app.home}/application.xml" update="true">
 			<fileset dir="${war.home}" includes="*.jar,*.war"/>
 			<metainf dir="${app.home}" excludes="application.xml"/>
