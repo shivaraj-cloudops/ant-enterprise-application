@@ -28,4 +28,4 @@ Target dependencies and duplicate WAR content corrected; XML parsing passed. The
 
 Restored public fork of [ant-enterprise-application](https://github.com/shivarajkonnur45/ant-enterprise-application). Original commit history, upstream contributors and any existing licenses remain intact. This documentation does not claim sole authorship or a production deployment.
 
-[Engineering profile and repository directory](https://github.com/shivarajknr1997-hub)
+[Engineering profile and repository directory](https://github.com/shivaraj-cloudops)
